@@ -1,0 +1,15 @@
+target/
+
+# Generated images (example outputs)
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.svg
+*.webp
+
+# Video
+*.mp4
+*.mov
+*.avi
+*.mkv

@@ -1,0 +1,106 @@
+# srwdf - Simple Rusted WDF
+# Copyright (c) 2026 Simone Pandolfi
+# Rust port of pywdf by Gustav Anthon (MIT) - see ATTRIBUTION.md
+#
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+# Continuous integration: the same gates that are run before every delivery.
+# Linux runners only (free on public repositories, within the monthly quota
+# on private ones).
+#
+# rustfmt and clippy are pinned to one toolchain, so new lints only appear
+# when the pin is raised on purpose. Tests and docs use the latest stable;
+# the MSRV job uses the version declared in Cargo.toml (rust-version).
+# The benchmarks are only compiled (timings on shared runners vary too much
+# to be compared); the no-allocation gate (tests/no_alloc.rs) runs with the
+# tests that enable the circuits feature.
+
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -D warnings
+
+jobs:
+  hygiene:
+    name: License headers and LF line endings
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -I scripts/check_repo.py
+
+  fmt:
+    name: rustfmt
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.100
+        with:
+          components: rustfmt
+      - run: cargo fmt --check
+
+  clippy:
+    name: clippy (${{ matrix.features || 'no features' }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        features: ["", "--all-features"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.100
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo clippy --locked --all-targets ${{ matrix.features }} -- -D warnings
+
+  test:
+    name: test (${{ matrix.features || 'no features' }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        features: ["", "--features wav-io", "--features analysis", "--features circuits", "--all-features"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --locked ${{ matrix.features }}
+
+  doc:
+    name: rustdoc (${{ matrix.features || 'no features' }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        features: ["", "--all-features"]
+    env:
+      RUSTDOCFLAGS: -D warnings
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo doc --locked --no-deps ${{ matrix.features }}
+
+  bench:
+    name: benchmarks (build only)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo bench --locked --features circuits --no-run
+
+  msrv:
+    name: MSRV (Rust 1.85)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.85
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --locked --all-features

@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use srwdf in academic work, please cite both this software and the original pywdf paper."
+
+type: software
+title: "srwdf: Simple Rusted WDF, a Wave Digital Filter framework for Rust"
+version: "0.1.0"
+license:
+  - MIT
+  - Apache-2.0
+repository-code: "https://github.com/simo-pandolfi/srwdf"
+
+authors:
+  - family-names: Pandolfi
+    given-names: Simone
+
+references:
+  - type: conference-paper
+    title: "pywdf: An Open Source Library for Prototyping and Simulating Wave Digital Filter Circuits in Python"
+    authors:
+      - family-names: Anthon
+        given-names: Gustav
+      - family-names: Lizarraga-Seijas
+        given-names: Xavier
+      - family-names: Font
+        given-names: Frederic
+    collection-title: "Proceedings of the 26th International Conference on Digital Audio Effects (DAFx-23)"
+    year: 2023
+    start: 335
+    end: 341
+    url: "https://repositori.upf.edu/handle/10230/57903"
+    notes: "srwdf is a Rust port of pywdf. Please cite the original pywdf paper when using srwdf."

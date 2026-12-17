@@ -1,0 +1,85 @@
+[package]
+name = "srwdf"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+authors = ["Simone Pandolfi"]
+description = "Wave Digital Filter (WDF) framework for virtual analog circuit simulation"
+repository = "https://github.com/simo-pandolfi/srwdf"
+license = "MIT OR Apache-2.0"
+keywords = ["audio", "dsp", "wave-digital-filter", "virtual-analog", "synthesis"]
+categories = ["multimedia::audio", "science", "simulation"]
+readme = "README.md"
+exclude = ["py_wrapper", ".github", "scripts"]
+
+[dependencies]
+
+[dependencies.rustfft]
+version = "6"
+optional = true
+
+[dependencies.hound]
+version = "3"
+optional = true
+
+[dependencies.plotters]
+version = "0.3"
+optional = true
+# SVG output only: no system font or image libraries.
+default-features = false
+features = ["svg_backend", "line_series"]
+
+[features]
+default = []
+wav-io   = ["dep:hound"]
+analysis = ["dep:rustfft", "dep:plotters"]
+circuits = []
+
+[package.metadata.docs.rs]
+all-features = true
+
+[[example]]
+name = "rc_lowpass"
+required-features = ["analysis", "circuits"]
+
+[[example]]
+name = "voltage_divider"
+required-features = ["circuits"]
+
+[[example]]
+name = "diode_clipper"
+required-features = ["circuits"]
+
+[[example]]
+name = "rc_ladder"
+required-features = ["circuits"]
+
+[[example]]
+name = "rlc_filter"
+required-features = ["circuits"]
+
+[[example]]
+name = "gated_resonator"
+required-features = ["circuits"]
+
+[[example]]
+name = "tone_stack"
+required-features = ["circuits"]
+
+[[example]]
+name = "passive_apf"
+required-features = ["circuits"]
+
+[dev-dependencies]
+criterion = { version = "0.7.0", default-features = false }
+
+[[bench]]
+name = "tick"
+harness = false
+required-features = ["circuits"]
+
+[[bench]]
+name = "latency"
+harness = false
+required-features = ["circuits"]

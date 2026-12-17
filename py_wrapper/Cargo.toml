@@ -1,0 +1,30 @@
+# srwdf - Simple Rusted WDF
+# Copyright (c) 2026 Simone Pandolfi
+# Rust port of pywdf by Gustav Anthon (MIT) - see ATTRIBUTION.md
+#
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+# Python bindings of the srwdf circuits, for the validation against pywdf.
+# Standalone crate: not part of a workspace with srwdf, excluded from the
+# srwdf package, with its own Cargo.lock.
+
+[package]
+name = "srwdf_py"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT OR Apache-2.0"
+
+[lib]
+# The module name seen by Python (`import srwdf_py`); it must match the
+# #[pymodule] function in src/lib.rs.
+name = "srwdf_py"
+crate-type = ["cdylib"]
+
+[dependencies]
+srwdf = { path = "..", features = ["circuits"] }
+pyo3 = { version = "0.27", features = ["extension-module"] }
+numpy = "0.27"
+
+# Empty workspace: keeps this crate out of any workspace above it.
+[workspace]
