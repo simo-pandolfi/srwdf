@@ -299,6 +299,16 @@ comes from code by Stefano D'Angelo (MIT License).
 See [ATTRIBUTION.md](ATTRIBUTION.md) for full details and for the notices of
 these works, which must accompany copies of srwdf, in source or binary form.
 
+
+---
+
+## AI assistance
+
+This project was developed with the help of Claude (Anthropic), an AI
+assistant. The author directed the design choices and reviewed part of the
+code; correctness relies on the tests and on the numerical validation
+described above.
+
 ---
 
 ## License
